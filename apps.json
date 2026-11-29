@@ -9,26 +9,26 @@
     {
       "id": "com.cleanyourtv.manager",
       "title": "CleanYourTV",
-      "iconUri": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/dev/manager/app/largeIcon.png",
+      "iconUri": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/main/manager/app/largeIcon.png",
       "shortDescription": "A clean Home screen for rooted LG TVs, without LG's ads and tracking",
       "manifestUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/test-builds/com.cleanyourtv.manager.manifest.json",
       "manifest": {
         "id": "com.cleanyourtv.manager",
-        "version": "1.6.903",
+        "version": "1.6.904",
         "type": "web",
         "title": "CleanYourTV",
         "appDescription": "A clean Home screen for rooted LG TVs, without LG's ads and tracking",
-        "iconUri": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/dev/manager/app/largeIcon.png",
+        "iconUri": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/main/manager/app/largeIcon.png",
         "sourceUrl": "https://github.com/BKNadir/cleanyourtv-webos-extra",
         "rootRequired": true,
-        "ipkUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/test-builds/com.cleanyourtv.manager_1.6.903_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/test-builds/com.cleanyourtv.manager_1.6.904_all.ipk",
         "ipkHash": {
-          "sha256": "a1228aea81576de6a825c173a8837cf7cd22f77908da268f697dec9e97554b30"
+          "sha256": "bb1928100bc8c5d580dea78fec37a0681d14aa97b2593762a1eaec0fe5dca0ed"
         },
-        "ipkSize": 7120350
+        "ipkSize": 7141350
       },
       "pool": "main",
-      "fullDescriptionUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/dev/docs/homebrew-channel.html"
+      "fullDescriptionUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/main/docs/homebrew-channel.html"
     }
   ]
 }

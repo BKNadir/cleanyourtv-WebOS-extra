@@ -14,18 +14,18 @@
       "manifestUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/test-builds/com.cleanyourtv.manager.manifest.json",
       "manifest": {
         "id": "com.cleanyourtv.manager",
-        "version": "1.6.905",
+        "version": "1.6.906",
         "type": "web",
         "title": "CleanYourTV",
         "appDescription": "A clean Home screen for rooted LG TVs, without LG's ads and tracking",
         "iconUri": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/main/manager/app/largeIcon.png",
         "sourceUrl": "https://github.com/BKNadir/cleanyourtv-webos-extra",
         "rootRequired": true,
-        "ipkUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/test-builds/com.cleanyourtv.manager_1.6.905_all.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/test-builds/com.cleanyourtv.manager_1.6.906_all.ipk",
         "ipkHash": {
-          "sha256": "71728e636cdb18d31d7bbb59f9a60aba8a201131289db0a5c2a5f0fc5f60b225"
+          "sha256": "49ffa5ef3f5ce6727bf8bb7779e40a1bbd59c438d9d72d8b480372a94851c4ad"
         },
-        "ipkSize": 7144498
+        "ipkSize": 7146526
       },
       "pool": "main",
       "fullDescriptionUrl": "https://raw.githubusercontent.com/BKNadir/cleanyourtv-webos-extra/main/docs/homebrew-channel.html"

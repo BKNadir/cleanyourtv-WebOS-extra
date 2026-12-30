@@ -20,8 +20,10 @@ var WALL = (function () {
   var isLive = function (id) {
     return id.slice(0, 2) === 'l/';
   };
+  /* CleanYourTV Moderne: Wallpapers are on by default (a random photo from the photo sources, Unsplash nature with the Unsplash add-on); a
+     saved Off in Customise > Wallpapers still turns them off. With no photo in the library Home looks as before. */
   function want() {
-    return !!(cfg.wall && cfg.wall.on);
+    return !!(cfg.wall ? cfg.wall.on : true);
   }
   function layers() {
     if (els) return els;

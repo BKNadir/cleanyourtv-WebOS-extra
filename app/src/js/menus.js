@@ -1036,7 +1036,7 @@ function customizeMenu() {
           { label: t('Accent colour'), stay: true, fn: accentMenu },
           {
             label: t('Wallpapers'),
-            sub: cfg.wall && cfg.wall.on ? t('On') : t('Off'),
+            sub: (cfg.wall ? cfg.wall.on : true) ? t('On') : t('Off'),
             stay: true,
             fn: wallMenu,
           },
@@ -1108,7 +1108,7 @@ function customizeMenu() {
 /* Wallpapers: switched on here and how often the photo changes; the photos are added in the manager (uploads from a phone, and photo sources installed as add-ons) */
 function wallMenu() {
   openBuilt(t('Wallpapers'), function () {
-    var w = cfg.wall || { on: false },
+    var w = cfg.wall || { on: true },
       e = wallSecs(),
       n = +String((cfg.wallpapers && cfg.wallpapers.stamp) || '0').split(':')[0] || 0,
       EV = [0, 10, 30, 60, 180, 300, 900, 3600],

@@ -1,7 +1,8 @@
 /* Live TV (the page of the iptv add-on, shown by the launcher in a frame). The channel banner, the guide and its menus take the theme's
    colours, typeface, radii and speed (--night, --panel, --panel2, --ink, --ink2, --acc, --acc-ink, --focus, --pill-bg, --pill-ring,
    --menu-bg, --row-r, --fs, --spd); the error and setup cards keep their own. Nothing is drawn with a gradient: the banner is a panel
-   and the guide a flat ground, so the weak GPU has little to paint over the picture. */
+   and the guide a flat ground, so the weak GPU has little to paint over the picture. A theme with live.style glass (the Modern theme)
+   gets the previous look, with fades over the picture, under #lv.glass at the end of this file. */
 #lv {
   position: absolute;
   left: 0;
@@ -1119,4 +1120,278 @@ svg.st.lk {
 }
 .crow.f svg.st.lk {
   fill: currentColor;
+}
+
+/* the Glass look (a theme with live.style glass, such as the Modern theme): the previous design, with dark fades over the picture
+   and gradient overlays. Every gradient lives in this section; the default look above paints none. #lv.glass is set by js/start.js
+   from the theme's --live-glass. */
+#lv.glass #lv-osd {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 260px 72px 72px;
+  border-radius: 0;
+  background: linear-gradient(0deg, rgba(var(--night-rgb), 0.96) 0, rgba(var(--night-rgb), 0.82) 45%, rgba(var(--night-rgb), 0) 100%);
+  box-shadow: none;
+}
+#lv.glass .pbar {
+  background: rgba(255, 255, 255, 0.28);
+}
+#lv.glass #lv-toast {
+  background: rgba(12, 13, 17, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+#lv.glass #lv-stats {
+  background: rgba(0, 0, 0, 0.65);
+  box-shadow: none;
+  color: #cfe;
+}
+#lv.glass .mrow {
+  border-radius: 14px;
+  font-size: 29px;
+  background: none;
+  box-shadow: none;
+}
+#lv.glass .bd {
+  background: rgba(255, 255, 255, 0.14);
+}
+#lv.glass #lv-search {
+  background: var(--ink);
+  color: #0b0c10;
+  box-shadow: none;
+}
+#lv.glass #lv-spin {
+  border-color: rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+}
+#lv.glass #lv-guide:not(.op):not(.gr) {
+  background: linear-gradient(90deg, rgba(var(--night-rgb), 0.96) 0, rgba(var(--night-rgb), 0.9) 36%, rgba(var(--night-rgb), 0) 80%);
+}
+#lv.glass #lv-guide.mn:not(.op) {
+  background: linear-gradient(90deg, rgba(var(--night-rgb), 0.96) 0, rgba(var(--night-rgb), 0.88) 24%, rgba(var(--night-rgb), 0) 66%);
+}
+#lv.glass #lv-guide.pan:not(.op) {
+  background: linear-gradient(90deg, rgba(var(--night-rgb), 0.96) 0, rgba(var(--night-rgb), 0.9) 52%, rgba(var(--night-rgb), 0) 100%);
+}
+#lv.glass #lv-back {
+  right: 0;
+  top: 0;
+  width: 1440px;
+  height: 810px;
+  border-radius: 0;
+}
+#lv.glass #lv-back.on {
+  opacity: 0.9;
+}
+#lv.glass #lv-back.faint {
+  opacity: 0.22;
+}
+#lv.glass #lv-shade {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  background: linear-gradient(90deg, var(--night) 25%, rgba(var(--night-rgb), 0) 75%),
+    linear-gradient(0deg, var(--night) 40%, rgba(var(--night-rgb), 0) 75%);
+}
+#lv.glass .po:not(.pan) #lv-shade {
+  display: block;
+}
+#lv.glass .cat {
+  border-radius: 14px;
+  font-size: 30px;
+  background: none;
+  box-shadow: none;
+}
+#lv.glass .mn .cat {
+  font-size: 33px;
+}
+#lv.glass .cat.on {
+  background: rgba(255, 255, 255, 0.1);
+}
+#lv.glass .pan #lv-rows:before {
+  background: rgba(255, 255, 255, 0.16);
+}
+#lv.glass .crow {
+  border-radius: 14px;
+  background: none;
+  box-shadow: none;
+}
+#lv.glass .crow .nm {
+  font-size: 32px;
+}
+#lv.glass .crow .nw {
+  font-size: 25px;
+}
+#lv.glass .pc.f {
+  box-shadow:
+    0 0 0 6px var(--night),
+    0 0 0 11px var(--acc);
+}
+#lv.glass #lv-guide.gr {
+  background:
+    linear-gradient(90deg, var(--night) 0, rgba(var(--night-rgb), 0) 100%) 1119px 0 / 360px 451px no-repeat,
+    linear-gradient(0deg, var(--night) 0, rgba(var(--night-rgb), 0) 100%) 1119px 300px / 801px 151px no-repeat,
+    linear-gradient(var(--night), var(--night)) 0 0 / 1120px 1080px no-repeat,
+    linear-gradient(var(--night), var(--night)) 1119px 450px / 801px 630px no-repeat;
+}
+#lv.glass #lv-guide.gr:before {
+  display: none;
+}
+#lv.glass .gr #lv-gtop {
+  right: 72px;
+}
+#lv.glass .gr #lv-rows {
+  top: 430px;
+}
+#lv.glass .gc > div {
+  background: rgba(255, 255, 255, 0.09);
+}
+#lv.glass .gc.live > div {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
+}
+#lv.glass .gc.no > div {
+  background: rgba(255, 255, 255, 0.04);
+}
+#lv.glass .gc.f > div {
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+#lv.glass .gnow i {
+  background: #ff5a4f;
+}
+/* with Glass the rows have no card of their own; the selected one keeps the theme's accent and its text colour */
+#lv.glass .mrow.f,
+#lv.glass .cat.f,
+#lv.glass .cat.on.f,
+#lv.glass .crow.f {
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+#lv.glass .crow.f .pbar {
+  background: rgba(11, 12, 16, 0.24);
+  color: var(--acc-ink);
+}
+#lv.glass .crow.f .bd {
+  background: rgba(11, 12, 16, 0.14);
+  color: var(--acc-ink);
+}
+#lv.glass .crow.f .bd.w {
+  background: rgba(160, 100, 0, 0.2);
+  color: #6a4200;
+}
+
+/* the original Live TV look (the pull request): the options panel takes the right side from top to bottom, with icons and a fade,
+   and the colour keys sit at the bottom right on a fade, over the picture and the posters */
+#lv.glass #lv-menu,
+#lv.glass #lv-filter {
+  right: 0;
+  top: 0;
+  width: 700px;
+  height: 1080px;
+  padding: 64px 40px 0 48px;
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(var(--night-rgb), 0.92) 0, rgb(var(--night-rgb)) 30%);
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  transform: translateX(36px);
+}
+#lv.glass .layer#lv-menu,
+#lv.glass .layer#lv-filter {
+  transition:
+    opacity 0.18s linear,
+    transform 0.18s ease-out;
+}
+#lv.glass #lv-menu.on,
+#lv.glass #lv-filter.on {
+  transform: none;
+}
+#lv.glass #lv-menu .mo,
+#lv.glass #lv-filter .mo {
+  margin-left: 24px;
+}
+#lv.glass #lv-menu h3,
+#lv.glass #lv-filter h3 {
+  max-height: 96px;
+  margin: 6px 0 30px 24px;
+  font-size: 38px;
+  line-height: 48px;
+  white-space: normal;
+  overflow: hidden;
+}
+#lv.glass .mrow {
+  height: 72px;
+  margin-bottom: 4px;
+  padding: 0 24px;
+  font-size: 28px;
+}
+#lv.glass .mrow.sep:before {
+  background: rgba(255, 255, 255, 0.12);
+}
+#lv.glass .mrow .sw {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+}
+#lv.glass .mrow .sw:after {
+  background: #fff;
+}
+#lv.glass .mrow .sw.on {
+  background: #30a46c;
+}
+#lv.glass .mrow.f .sw:not(.on) {
+  background: rgba(11, 12, 16, 0.32);
+}
+#lv.glass #lv-gkeys {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 50px 72px 36px;
+  justify-content: flex-end;
+  background: linear-gradient(0deg, rgba(var(--night-rgb), 0.96) 60%, rgba(var(--night-rgb), 0) 100%);
+  pointer-events: none;
+}
+#lv.glass #lv-gkeys:empty {
+  display: none;
+}
+#lv.glass .po #lv-gkeys,
+#lv.glass .gr #lv-gkeys {
+  display: flex;
+  z-index: 1;
+}
+#lv.glass .gr #lv-rows {
+  top: 430px;
+}
+#lv.glass .gr .grow,
+#lv.glass .gr .gc {
+  height: 76px;
+}
+#lv.glass .gr .grow {
+  margin-bottom: 8px;
+}
+#lv.glass .gr .gc > div {
+  line-height: 76px;
+}
+
+/* the original Live TV look: banner keys bottom right, guide parts under the keys fade */
+#lv.glass {
+  --ink2: rgba(245, 246, 248, 0.76);
+}
+#lv.glass #lv-okeys {
+  position: absolute;
+  right: 72px;
+  bottom: 36px;
+  width: auto;
+  margin-top: 0;
+}
+#lv.glass #lv-guide {
+  z-index: 0;
+}
+#lv.glass #lv-cats {
+  z-index: 2;
+}
+#lv.glass .po #lv-rows {
+  top: 520px;
 }

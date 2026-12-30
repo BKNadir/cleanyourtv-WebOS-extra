@@ -160,7 +160,8 @@ tiles, move with Left and Right, and OK turns to that page; Up or Back returns t
 The Magic Remote pointer highlights a page it hovers over and turns to it on a click.
 
 **Themes.** The banner, the guide and the menus follow the launcher's theme: its colours, accent, focus ring, typeface, corners and
-speed (see [Themes](themes.md)).
+speed (see [Themes](themes.md)). The **Modern** theme asks for the previous look of Live TV, with dark fades and gradients over the
+picture (`live.style` `glass`); the other themes keep flat panels and no gradient.
 
 **Sleep timer.** The Yellow menu also has **Sleep timer** (15, 30, 60, 90 or 120 minutes, then off). A minute before
 the end a message counts down, and any key switches the timer off (the TV stays on); at the end the TV turns off (a full power-off, as the manager's power button).

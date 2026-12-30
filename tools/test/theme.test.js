@@ -179,6 +179,23 @@ run(async () => {
     'shelf.dockAlign carries the dock width, gap and panel padding to the page'
   );
   ok(plain.shelf === undefined, 'a theme that does not line the name up with the dock has no shelf key');
+  // the Modern theme asks Live TV for the Glass look (live.style); other themes keep the plain look
+  {
+    const gth = themeMod.resolve(
+        themeMod.normalize(
+          JSON.parse(fs.readFileSync(path.join(tdir, 'modern', 'theme.json'), 'utf8')),
+          'modern',
+          null,
+          path.join(tdir, 'modern')
+        )
+      ),
+      cth = themeMod.resolve(themeMod.normalize({}, 'classic'));
+    ok(
+      gth.vars['--live-glass'] === '1' && !('--live-glass' in cth.vars),
+      'the Modern theme asks Live TV for the Glass look (live.style glass); other themes keep the plain look'
+    );
+  }
+
   // slots for cards: checked and clamped, placed like the clock, kept by a theme that extends it, and only in replies of themes with slots
   const slotted = themeMod.normalize(
     {

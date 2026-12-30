@@ -4165,19 +4165,17 @@ var LIVE = (function () {
     if (nx) startNext(nx, c.seq);
     else leaveVod();
   }
-  /* the next episode: 10 seconds to stop it (Back) or start it at once (OK) */
+  /* the next episode: 10 seconds to stop it (Back) or start it at once (OK). The time is a deadline: a page the TV throttles in the
+     background catches up when it runs or is shown again instead of staying stuck on "3 s" */
+  function nextTick() {
+    if (!NX.on) return;
+    NX.left = Math.max(0, Math.ceil((NX.due - Date.now()) / 1000));
+    if (NX.left <= 0) nextNow();
+    else drawNext();
+  }
   function startNext(r, seq) {
     clearInterval(NX.t);
-    NX = {
-      on: true,
-      left: 10,
-      r: r,
-      seq: seq,
-      t: setInterval(function () {
-        if (--NX.left <= 0) nextNow();
-        else drawNext();
-      }, 1000),
-    };
+    NX = { on: true, left: 10, r: r, seq: seq, due: Date.now() + 10000, t: setInterval(nextTick, 1000) };
     drawNext();
   }
   function drawNext() {
@@ -5630,6 +5628,7 @@ var LIVE = (function () {
         if (o.on && s.rev !== undefined && s.rev !== loadedRev) boot(); /* changed on the phone page while Live TV was closed */
       });
       play(cur);
+      nextTick();
       if (guideNext) {
         guideNext = false;
         openList(true);
@@ -5645,6 +5644,10 @@ var LIVE = (function () {
       } catch (e) {}
     }
   };
+  /* the page shown again (the launcher hides it behind Home): the next episode countdown is up to date */
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) nextTick();
+  });
   o.toggleGuide = function () {
     if (!loaded) return;
     if (L.open) closeList();

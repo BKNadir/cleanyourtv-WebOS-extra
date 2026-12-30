@@ -2402,6 +2402,31 @@ run(async () => {
       'Live TV Glass look: chosen by the theme (live-glass), the selected row keeps the accent and its readable text colour'
     );
   }
+  // the next-episode countdown is a deadline (a background page throttled by the TV catches up)
+  {
+    const lsrc = fs.readFileSync(path.join(root, 'helper', 'addons-bundled', 'iptv', 'src', 'js', 'live.js'), 'utf8'),
+      from = lsrc.indexOf('\n  function nextTick('),
+      nextTick = new Function(
+        'NX',
+        'drawNext',
+        'nextNow',
+        'Date',
+        lsrc.slice(from, lsrc.indexOf('\n  }\n', from) + 4) + '\nreturn nextTick;'
+      ),
+      now = Date.now(),
+      calls = [],
+      nx = { on: true, left: 10, due: now + 4000 };
+    nextTick(
+      nx,
+      () => calls.push('draw'),
+      () => calls.push('next'),
+      { now: () => now + 6000 }
+    )();
+    ok(
+      calls.join() === 'next' && /due: Date\.now\(\) \+ 10000/.test(lsrc),
+      'next episode: the countdown is a deadline and catches up when late'
+    );
+  }
   // flex gap is ignored before Chromium 84: the Live TV styles space flex children with margins (pages.test.js checks one rule at a time,
   // this one reads the whole sheet of the add-on, including media queries and the script's inline styles)
   const gapIn = [];

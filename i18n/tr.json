@@ -929,5 +929,8 @@
  "Remove the key": "Anahtarı kaldır",
  "This product uses the TMDB API but is not endorsed or certified by TMDB.": "Bu ürün TMDB API’sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.",
  "This is not a TMDB key.": "Bu bir TMDB anahtarı değil.",
- "TMDB refuses this key.": "TMDB bu anahtarı reddediyor."
+ "TMDB refuses this key.": "TMDB bu anahtarı reddediyor.",
+ "Follow the theme": "Temayı izle",
+ "Glass": "Cam",
+ "Plain": "Düz"
 }

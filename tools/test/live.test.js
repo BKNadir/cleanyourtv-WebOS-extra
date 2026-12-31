@@ -2397,7 +2397,7 @@ run(async () => {
     );
     const start = fs.readFileSync(path.join(iptv, 'src', 'js', 'start.js'), 'utf8');
     ok(
-      /classList\.toggle\('glass',\s*!!v\['live-glass'\]\)/.test(start) &&
+      /classList\.toggle\('glass', lk === 'glass' \|\| \(lk !== 'plain' && !!v\['live-glass'\]\)\)/.test(start) &&
         /#lv\.glass \.mrow\.f,[\s\S]*?#lv\.glass \.crow\.f \{[^}]*background:\s*var\(--acc\);[^}]*color:\s*var\(--acc-ink\)/.test(css),
       'Live TV Glass look: chosen by the theme (live-glass), the selected row keeps the accent and its readable text colour'
     );
@@ -2425,6 +2425,20 @@ run(async () => {
     ok(
       calls.join() === 'next' && /due: Date\.now\(\) \+ 10000/.test(lsrc),
       'next episode: the countdown is a deadline and catches up when late'
+    );
+  }
+  // the Live TV look can follow the theme or be chosen separately (Yellow > Options > Look)
+  {
+    const lsrc = fs.readFileSync(path.join(iptv, 'src', 'js', 'live.js'), 'utf8'),
+      ssrc = fs.readFileSync(path.join(iptv, 'src', 'js', 'start.js'), 'utf8');
+    ok(
+      /live\.look/.test(lsrc) &&
+        /menuList\('look', t\('Look'\), lookName\(\)\)/.test(lsrc) &&
+        /k: 'look'/.test(lsrc) &&
+        /if \(k === 'look'\)/.test(lsrc) &&
+        /localStorage\.getItem\('live\.look'\)/.test(ssrc) &&
+        /look: t\('Look'\)/.test(lsrc),
+      'Live TV look: Follow the theme, Glass or Plain from Yellow > Options, separately from the launcher theme'
     );
   }
   // flex gap is ignored before Chromium 84: the Live TV styles space flex children with margins (pages.test.js checks one rule at a time,

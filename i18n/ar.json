@@ -975,5 +975,8 @@
  "Remove the key": "إزالة المفتاح",
  "This product uses the TMDB API but is not endorsed or certified by TMDB.": "يستخدم هذا المنتج واجهة TMDB البرمجية لكنه غير معتمد أو مصدّق من TMDB.",
  "This is not a TMDB key.": "هذا ليس مفتاح TMDB.",
- "TMDB refuses this key.": "يرفض TMDB هذا المفتاح."
+ "TMDB refuses this key.": "يرفض TMDB هذا المفتاح.",
+ "Follow the theme": "اتبع السمة",
+ "Glass": "زجاجي",
+ "Plain": "بسيط"
 }

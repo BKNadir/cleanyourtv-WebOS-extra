@@ -911,5 +911,8 @@
  "Remove the key": "Xóa khóa",
  "This product uses the TMDB API but is not endorsed or certified by TMDB.": "Sản phẩm này sử dụng API của TMDB nhưng không được TMDB xác nhận hay chứng nhận.",
  "This is not a TMDB key.": "Đây không phải là khóa TMDB.",
- "TMDB refuses this key.": "TMDB từ chối khóa này."
+ "TMDB refuses this key.": "TMDB từ chối khóa này.",
+ "Follow the theme": "Theo chủ đề",
+ "Glass": "Kính",
+ "Plain": "Phẳng"
 }

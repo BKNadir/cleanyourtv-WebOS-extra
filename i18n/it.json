@@ -1935,5 +1935,8 @@
  "Save the key": "Salva la chiave",
  "This product uses the TMDB API but is not endorsed or certified by TMDB.": "Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB.",
  "This is not a TMDB key.": "Questa non è una chiave TMDB.",
- "TMDB refuses this key.": "TMDB rifiuta questa chiave."
+ "TMDB refuses this key.": "TMDB rifiuta questa chiave.",
+ "Follow the theme": "Segui il tema",
+ "Glass": "Vetro",
+ "Plain": "Piatto"
 }

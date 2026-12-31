@@ -1936,5 +1936,8 @@
  "Save the key": "Gem nøglen",
  "This product uses the TMDB API but is not endorsed or certified by TMDB.": "Dette produkt bruger TMDB’s API, men er ikke godkendt eller certificeret af TMDB.",
  "This is not a TMDB key.": "Dette er ikke en TMDB-nøgle.",
- "TMDB refuses this key.": "TMDB afviser denne nøgle."
+ "TMDB refuses this key.": "TMDB afviser denne nøgle.",
+ "Follow the theme": "Følg temaet",
+ "Glass": "Glas",
+ "Plain": "Enkel"
 }

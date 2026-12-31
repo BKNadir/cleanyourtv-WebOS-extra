@@ -10,7 +10,14 @@ window.addEventListener('message', function (ev) {
     var v = d.vars || {};
     for (var k in v) if (v[k]) document.documentElement.style.setProperty('--' + k, v[k]);
     var lv = document.getElementById('lv');
-    if (lv) lv.classList.toggle('glass', !!v['live-glass']); /* the theme's live.style glass: fades and gradient overlays */
+    window.__themeGlass = !!v['live-glass']; /* the theme's live.style glass: fades and gradient overlays */
+    if (lv) {
+      var lk = '';
+      try {
+        lk = localStorage.getItem('live.look') || '';
+      } catch (e) {}
+      lv.classList.toggle('glass', lk === 'glass' || (lk !== 'plain' && !!v['live-glass']));
+    }
   } else if (d.cytv === 'guide') LIVE.toggleGuide();
   else if (d.cytv === 'resume') LIVE.resume();
   else if (d.cytv === 'key')

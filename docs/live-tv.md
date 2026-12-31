@@ -147,7 +147,7 @@ that only plays a playlist or external boxes. The two switches are independent, 
 | OK | Open the guide (on a past programme chosen in the banner: Replay) | Play the channel (the one already on goes on without loading again; in the time grid, a past programme with Replay plays again) |
 | Guide | Open the [time grid](#the-time-grid) | Close the guide |
 | Green | Add / remove favourite | Add / remove favourite |
-| Yellow | Options (the rows that apply, in this order: audio language, subtitles, quality, favourite, sleep timer, previous channel, TV guide (the time grid), manage channels and VOD, statistics; for a film only the first ones, up to the sleep timer) | Options: favourite, Replay, filters (films and series: start from the beginning, favourite, all episodes, remove from Continue watching) |
+| Yellow | Options (the rows that apply, in this order: audio language, subtitles, quality, favourite, look, sleep timer, previous channel, TV guide (the time grid), manage channels and VOD, statistics; for a film only the first ones, up to the sleep timer) | Options: favourite, Replay, filters (films and series: start from the beginning, favourite, all episodes, remove from Continue watching) |
 | Blue | Statistics | Replay of the channel, when its server keeps one; a film or series: remove it from Continue watching |
 | Red | | [Search](#search) everything (the TV's keyboard) |
 | Back | Return to the launcher | Leave the search or clear filters, then close the guide (in Movies and Series: one level up, and from the categories out of the guide) |
@@ -162,6 +162,7 @@ The Magic Remote pointer highlights a page it hovers over and turns to it on a c
 **Themes.** The banner, the guide and the menus follow the launcher's theme: its colours, accent, focus ring, typeface, corners and
 speed (see [Themes](themes.md)). The **Modern** theme asks for the previous look of Live TV, with dark fades and gradients over the
 picture (`live.style` `glass`); the other themes keep flat panels and no gradient.
+In Live TV, **Yellow** > **Look** chooses the look separately from the launcher's theme: **Follow the theme** (the theme's `live.style`), **Glass** or **Plain**. The choice is kept on the TV (`live.look`); it changes only Live TV, not the launcher.
 
 **Sleep timer.** The Yellow menu also has **Sleep timer** (15, 30, 60, 90 or 120 minutes, then off). A minute before
 the end a message counts down, and any key switches the timer off (the TV stays on); at the end the TV turns off (a full power-off, as the manager's power button).

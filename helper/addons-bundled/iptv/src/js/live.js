@@ -953,6 +953,7 @@ var LIVE = (function () {
     check: '<path d="M5 12.5l5 5L19.5 7"/>',
     more: '<path d="M9 5l7 7-7 7"/>',
     move: '<path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/>',
+    look: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/><path d="M12 3v18"/>',
   };
   function goMenu() {
     clearTimeout(CT.t);
@@ -2856,6 +2857,7 @@ var LIVE = (function () {
           askReplay(c);
         },
       });
+    if (ADDON === 'iptv') r.push({ k: 'look', ic: 'look', label: t('Look'), val: lookName(), more: true });
     if (fac.cc.length) r.push({ k: 'cc', ic: 'place', label: t('Country'), val: F.cc ? cname(F.cc) : t('All'), more: true, sep: true });
     if (fac.lang.length) r.push({ k: 'lang', ic: 'audio', label: t('Language'), val: F.lang || t('All'), more: true });
     if (fac.q.length) r.push({ k: 'q', ic: 'stream', label: t('Quality'), val: F.q || t('All'), more: true });
@@ -2876,6 +2878,12 @@ var LIVE = (function () {
   }
   /* the list of choices of a filter row, current one ticked; choosing returns to the Options on that row */
   function filterChoices(k) {
+    if (k === 'look')
+      return looks().map(function (x) {
+        return filterChoice(x.label, lookVal() === x.v, function () {
+          setLook(x.v);
+        });
+      });
     return fvals(k).map(function (val) {
       return filterChoice(val ? (k === 'cc' ? cname(val) : val) : t('All'), F[k] === val, function () {
         F[k] = val;
@@ -2920,7 +2928,7 @@ var LIVE = (function () {
     var page = FP.page,
       rows = page ? filterChoices(page) : filterRows(),
       c = L.col === 'c' ? L.list[L.ci] : null,
-      over = page ? '‹   ' + { cc: t('Country'), lang: t('Language'), q: t('Quality') }[page] : t('Options'),
+      over = page ? '‹   ' + { cc: t('Country'), lang: t('Language'), q: t('Quality'), look: t('Look') }[page] : t('Options'),
       title = (c && c.name) || catName() || t('Options');
     if (FP.i >= rows.length) FP.i = rows.length - 1;
     if (FP.i < 0) FP.i = 0;
@@ -3000,6 +3008,35 @@ var LIVE = (function () {
       },
     };
   }
+  /* the look of Live TV separately from the launcher theme: follow the theme (live.style glass or plain), Glass or Plain */
+  function lookVal() {
+    try {
+      return localStorage.getItem('live.look') || '';
+    } catch (e) {
+      return '';
+    }
+  }
+  function lookName() {
+    var l = lookVal();
+    return l === 'glass' ? t('Glass') : l === 'plain' ? t('Plain') : t('Follow the theme');
+  }
+  function looks() {
+    return ['', 'glass', 'plain'].map(function (v) {
+      return { v: v, label: v === 'glass' ? t('Glass') : v === 'plain' ? t('Plain') : t('Follow the theme') };
+    });
+  }
+  function applyLook() {
+    var lv = $('lv'),
+      l = lookVal();
+    if (lv) lv.classList.toggle('glass', l === 'glass' || (l !== 'plain' && !!window.__themeGlass));
+  }
+  function setLook(l) {
+    try {
+      if (l) localStorage.setItem('live.look', l);
+      else localStorage.removeItem('live.look');
+    } catch (e) {}
+    applyLook();
+  }
   function menuChoice(label, tick, pick) {
     return {
       label: label,
@@ -3037,6 +3074,12 @@ var LIVE = (function () {
         })
       );
     }
+    if (k === 'look')
+      return looks().map(function (x) {
+        return menuChoice(x.label, lookVal() === x.v, function () {
+          setLook(x.v);
+        });
+      });
     if (k === 'stream')
       return streams.map(function (s, i) {
         return menuChoice(streamName(i), i === si, function () {
@@ -3096,6 +3139,7 @@ var LIVE = (function () {
           drawMenu();
         },
       });
+    if (ADDON === 'iptv') it.push(menuList('look', t('Look'), lookName()));
     it.push(menuList('sleep', t('Sleep timer'), SL.at ? sleepLeft() + ' ' + t('min') : t('Off')));
     if (film) return it; /* the rest is about channels */
     var pv = previous();
@@ -3155,7 +3199,7 @@ var LIVE = (function () {
     }
     if (M.i >= M.items.length) M.i = M.items.length - 1;
     if (M.i < 0) M.i = 0;
-    var over = { audio: t('Audio language'), text: t('Subtitles'), stream: t('Quality'), sleep: t('Sleep timer') }[M.page];
+    var over = { audio: t('Audio language'), text: t('Subtitles'), stream: t('Quality'), sleep: t('Sleep timer'), look: t('Look') }[M.page];
     setHtml($('lv-menu'), panelHtml(over ? '‹   ' + over : t('Options'), name, M.items, M.i));
   }
   function openMenu() {

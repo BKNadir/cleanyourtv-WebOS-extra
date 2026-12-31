@@ -162,7 +162,7 @@ The Magic Remote pointer highlights a page it hovers over and turns to it on a c
 **Themes.** The banner, the guide and the menus follow the launcher's theme: its colours, accent, focus ring, typeface, corners and
 speed (see [Themes](themes.md)). The **Modern** theme asks for the previous look of Live TV, with dark fades and gradients over the
 picture (`live.style` `glass`); the other themes keep flat panels and no gradient.
-In Live TV, **Yellow** > **Look** chooses the look separately from the launcher's theme: **Glass** or **Plain** (before it is chosen, the theme's `live.style` decides: `glass` for Modern, `plain` for the other themes). The choice is kept on the TV (`live.look`); it changes only Live TV, not the launcher.
+In Live TV, **Yellow** > **Look** chooses the look separately from the launcher's theme: **Follow the theme** (the theme's `live.style`), **Glass** or **Plain**. The choice is kept on the TV (`live.look`); it changes only Live TV, not the launcher.
 
 **Sleep timer.** The Yellow menu also has **Sleep timer** (15, 30, 60, 90 or 120 minutes, then off). A minute before
 the end a message counts down, and any key switches the timer off (the TV stays on); at the end the TV turns off (a full power-off, as the manager's power button).

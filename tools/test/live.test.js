@@ -2438,7 +2438,7 @@ run(async () => {
         /if \(k === 'look'\)/.test(lsrc) &&
         /localStorage\.getItem\('live\.look'\)/.test(ssrc) &&
         /look: t\('Look'\)/.test(lsrc),
-      'Live TV look: Glass or Plain from Yellow > Options, separately from the launcher theme'
+      'Live TV look: Follow the theme, Glass or Plain from Yellow > Options, separately from the launcher theme'
     );
   }
   // flex gap is ignored before Chromium 84: the Live TV styles space flex children with margins (pages.test.js checks one rule at a time,

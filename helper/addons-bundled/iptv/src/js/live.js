@@ -3008,30 +3008,32 @@ var LIVE = (function () {
       },
     };
   }
-  /* the look of Live TV: Glass or Plain, chosen separately from the launcher theme; until chosen, the theme's live.style decides */
+  /* the look of Live TV separately from the launcher theme: follow the theme (live.style glass or plain), Glass or Plain */
   function lookVal() {
-    var l = '';
     try {
-      l = localStorage.getItem('live.look') || '';
-    } catch (e) {}
-    if (l === 'glass' || l === 'plain') return l;
-    return window.__themeGlass ? 'glass' : 'plain';
+      return localStorage.getItem('live.look') || '';
+    } catch (e) {
+      return '';
+    }
   }
   function lookName() {
-    return lookVal() === 'glass' ? t('Glass') : t('Plain');
+    var l = lookVal();
+    return l === 'glass' ? t('Glass') : l === 'plain' ? t('Plain') : t('Follow the theme');
   }
   function looks() {
-    return ['glass', 'plain'].map(function (v) {
-      return { v: v, label: v === 'glass' ? t('Glass') : t('Plain') };
+    return ['', 'glass', 'plain'].map(function (v) {
+      return { v: v, label: v === 'glass' ? t('Glass') : v === 'plain' ? t('Plain') : t('Follow the theme') };
     });
   }
   function applyLook() {
-    var lv = $('lv');
-    if (lv) lv.classList.toggle('glass', lookVal() === 'glass');
+    var lv = $('lv'),
+      l = lookVal();
+    if (lv) lv.classList.toggle('glass', l === 'glass' || (l !== 'plain' && !!window.__themeGlass));
   }
   function setLook(l) {
     try {
-      localStorage.setItem('live.look', l === 'glass' ? 'glass' : 'plain');
+      if (l) localStorage.setItem('live.look', l);
+      else localStorage.removeItem('live.look');
     } catch (e) {}
     applyLook();
   }

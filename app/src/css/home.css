@@ -874,6 +874,66 @@ body.snap[data-theme] #tile-focus {
 body.wpon {
   background-image: none;
 }
+
+/* theme wallpaper motion (effects.wallpaperMotion): the theme wallpaper drifts very slowly behind Home, with a soft moving glow;
+   transform and opacity only, no extra image to load. Hidden while Wallpapers photos or scenes show. */
+#wm {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+body.wall-motion:not(.wpon):not(.scenes-on) #wm {
+  display: block;
+}
+body.wall-motion:not(.wpon):not(.scenes-on) {
+  background-image: none;
+}
+#wm .wma,
+#wm .wmb {
+  position: absolute;
+  left: -60px;
+  top: -45px;
+  width: 2040px;
+  height: 1170px;
+  will-change: transform;
+}
+#wm .wma {
+  background-image: var(--wall);
+  background-size: 1920px 1080px;
+  background-position: 60px 45px;
+  background-repeat: no-repeat;
+  animation: wmDrift calc(46s * var(--spd)) ease-in-out infinite alternate;
+}
+#wm .wmb {
+  background: radial-gradient(ellipse 1000px 700px at 28% 32%, rgba(96, 140, 255, 0.2), transparent 68%),
+    radial-gradient(ellipse 900px 600px at 76% 66%, rgba(150, 104, 255, 0.18), transparent 70%);
+  opacity: 0.45;
+  animation: wmGlow calc(28s * var(--spd)) ease-in-out infinite alternate;
+}
+@keyframes wmDrift {
+  from {
+    transform: scale(1.04) translate3d(-12px, -8px, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(12px, 10px, 0);
+  }
+}
+@keyframes wmGlow {
+  from {
+    transform: translate3d(-40px, -20px, 0) scale(1);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate3d(40px, 24px, 0) scale(1.12);
+    opacity: 0.8;
+  }
+}
 /* the credit a photo source asks for (Unsplash: the photographer), small, in the bottom right corner */
 #wpc,
 #scredit {

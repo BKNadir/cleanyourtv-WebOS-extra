@@ -33,6 +33,7 @@ function applyTheme(t) {
   if (!t || !t.vars) {
     TH = TH0;
     updateFocusArt(null);
+    b.classList.remove('wall-motion');
     if (window.SCENES) SCENES.apply(null);
     return;
   }
@@ -64,6 +65,7 @@ function applyTheme(t) {
     st.setProperty('--wall', 'linear-gradient(' + d + ',' + d + '),url("' + API + '/api/theme/wallpaper/' + w.id + '/' + w.file + '")');
     themeKeys.push('--wall');
   }
+  b.classList.toggle('wall-motion', !!(w && w.motion));
   for (k in t.attrs) b.setAttribute('data-' + k, t.attrs[k]);
   TH = {
     cols: t.cols || 10,

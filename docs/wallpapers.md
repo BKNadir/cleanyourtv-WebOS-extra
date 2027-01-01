@@ -6,11 +6,6 @@ one rotation on the TV. The same photos stand in for LG's screen saver when Clea
 
 ## Switching it on
 
-In **CleanYourTV Moderne** (this fork) Wallpapers are **on by default**: when a photo source is set up (for a random natural photo from
-Unsplash, install the Unsplash add-on and enter your free Access Key and e.g. the search words `nature, mountains, beach, sea, forest`),
-Home shows a new photo now and then instead of the theme's wallpaper. Turning **Use Wallpapers** off in Customise > Wallpapers still
-gives the theme as it is; with no photo in the library Home looks as before.
-
 In the launcher, **Customise** > **Wallpapers**:
 
 | Row | What it does |

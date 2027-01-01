@@ -194,6 +194,10 @@ run(async () => {
       gth.vars['--live-glass'] === '1' && !('--live-glass' in cth.vars),
       'the Modern theme asks Live TV for the Glass look (live.style glass); other themes keep the plain look'
     );
+    ok(
+      gth.wallpaper && gth.wallpaper.motion === true && !(cth.wallpaper && cth.wallpaper.motion),
+      'the Modern theme moves its wallpaper gently (effects.wallpaperMotion); other themes keep a still wallpaper'
+    );
   }
 
   // slots for cards: checked and clamped, placed like the clock, kept by a theme that extends it, and only in replies of themes with slots

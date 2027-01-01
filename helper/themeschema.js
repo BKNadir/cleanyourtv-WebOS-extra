@@ -232,6 +232,13 @@ const SCHEMA = [
   ],
   ['effects.wallpaperDim', 'num', [0, 0.9], 0.4, 'How far the wallpaper is darkened with the background colour.'],
   [
+    'effects.wallpaperMotion',
+    'bool',
+    null,
+    false,
+    'The theme wallpaper drifts very slowly (a gentle zoom and drift, transform only): a slightly animated background with almost no GPU cost.',
+  ],
+  [
     'effects.scenes',
     'enum',
     ['off', 'couch', 'custom'],
@@ -605,7 +612,9 @@ function resolve(t, accent) {
     overlayH: v['grid.overlayH'],
     glowRgb: v['effects.glowColor'] === 'accent' ? rgb(A).join(',') : '',
     nightRgb: night.join(','),
-    wallpaper: w ? { id: t.id, file: w, dim: v['effects.wallpaperDim'] } : null,
+    wallpaper: w
+      ? Object.assign({ id: t.id, file: w, dim: v['effects.wallpaperDim'] }, v['effects.wallpaperMotion'] ? { motion: true } : {})
+      : null,
   };
   if (v['effects.focusIcon']) out.focusIcon = true;
   // only a theme that changes the page strip carries this key, so the replies for the other themes stay as they were

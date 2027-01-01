@@ -107,7 +107,8 @@
     "speed": 1,
     "wallpaper": "modern.jpg",
     "wallpaperDim": 0.15,
-    "scenes": "off"
+    "scenes": "off",
+    "wallpaperMotion": true
   },
   "cards": {
     "style": "flat"
